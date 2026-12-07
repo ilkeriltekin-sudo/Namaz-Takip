@@ -39,6 +39,17 @@ svg{width:min(98vw,calc(100vh - 24px),880px);height:auto;display:block}
 .gear svg{width:22px;height:22px}
 .panel{position:fixed;top:calc(62px + env(safe-area-inset-top));right:12px;width:min(300px,calc(100vw - 24px));background:var(--center);color:var(--ink);border:2px solid var(--stroke);border-radius:18px;padding:16px;box-shadow:0 12px 32px rgba(0,0,0,.18);display:none;z-index:5}
 .panel.open{display:block}
+#strip{width:min(calc(100vw - 16px),480px);height:auto;display:block}
+.sh1{font-size:13px;fill:var(--muted)}
+.sh1.on{fill:var(--accent);font-weight:700}
+.sh2{font-size:12px;font-weight:700;letter-spacing:.2em;fill:var(--muted)}
+.slab{font-size:11px;fill:var(--muted);text-anchor:middle}
+.sclock{font-size:17px;font-weight:800;fill:var(--accent);text-anchor:middle;font-variant-numeric:tabular-nums}
+.srem{font-size:17px;font-weight:800;fill:var(--pill-ink);text-anchor:middle;font-variant-numeric:tabular-nums}
+.sline{stroke:var(--hand);stroke-width:3.5;stroke-linecap:round}
+.bn{font-size:18px;font-weight:500;fill:#1c1608}
+.bt{font-size:18px;fill:#1c1608}
+.sblk{cursor:pointer}
 .rep{right:62px}
 .kz{right:112px}
 .gear.on{background:var(--warn);color:#412402;border-color:#854F0B;opacity:1}
@@ -46,7 +57,7 @@ svg{width:min(98vw,calc(100vh - 24px),880px);height:auto;display:block}
 .rep:hover,.rep:focus-visible{transform:none}
 .stat>span:first-child{white-space:nowrap;margin-right:10px}
 .hc{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,transparent 50%,var(--warn) 50%);vertical-align:-2px;margin-right:6px}
-.panel{max-height:calc(100vh - 84px - env(safe-area-inset-top));overflow:auto}
+.panel{max-height:calc(100vh - 84px);overflow:auto}
 .panel h3{margin:16px 0 4px;font-size:13px;color:var(--muted);letter-spacing:.04em}
 .sheet{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(340px,calc(100vw - 24px));background:var(--center);color:var(--ink);border:2px solid var(--stroke);border-radius:20px;padding:14px;box-shadow:0 12px 32px rgba(0,0,0,.22);display:none;z-index:6}
 .sheet.open{display:block}
@@ -87,6 +98,16 @@ svg{width:min(98vw,calc(100vh - 24px),880px);height:auto;display:block}
   <text class="cd"><textPath id="cdTP" href="#cdArc" startOffset="50%" text-anchor="middle"></textPath></text>
   <g id="ringMenu"></g>
 </svg>
+<svg id="strip" viewBox="0 0 360 612" role="img" aria-label="Gün şeridi: renkli bloklar vakitleri, kırmızı ibre şimdiki zamanı gösterir" style="display:none">
+  <text class="sh1" id="sH1" x="12" y="26"></text>
+  <text class="sh2" id="sH2" x="12" y="44"></text>
+  <g id="sBlocks"></g><g id="sMenu"></g>
+  <line class="sline" id="sLine" x1="0" y1="0" x2="0" y2="0"/>
+  <circle id="sDotL" r="5.5" fill="var(--accent)" stroke="#fff" stroke-width="2"/>
+  <circle id="sDotR" r="5.5" fill="var(--pill-ink)" stroke="#fff" stroke-width="2"/>
+  <text class="slab" id="sNowLab" x="41">şu an</text><text class="sclock" id="sClock" x="41"></text>
+  <text class="slab" id="sRemLab" x="319"></text><text class="srem" id="sRem" x="319"></text>
+</svg>
 
 <button class="gear" id="gear" type="button" aria-label="Ayarlar" aria-expanded="false" title="Yer ayarı">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
@@ -111,9 +132,11 @@ svg{width:min(98vw,calc(100vh - 24px),880px);height:auto;display:block}
   <p id="bkMsg"></p>
 </div>
 <div class="panel" id="panel" role="dialog" aria-label="Yer ayarı">
-  <h2>Yer ayarı</h2>
+  <h2>Ayarlar</h2>
   <label for="ilSel">İL</label><select id="ilSel"></select>
   <label for="ilceSel">İLÇE</label><select id="ilceSel"></select>
+  <label>GÖRÜNÜM</label>
+  <div class="btns"><button class="btn" id="vwStrip" type="button">Dikey şerit</button><button class="btn" id="vwRing" type="button">Yuvarlak saat</button></div>
   <p id="src"></p>
 </div>
 
@@ -268,6 +291,7 @@ function tick(){
   }else{cur=5;next=0;nextMin=T[0]}
   for(var k=0;k<6;k++){var g=$("lab"+k);if(g)g.setAttribute("class","lab"+(k===cur?" on":""))}
   curNowMin=nowMin; todayKey=dkey(y,m,d); refreshMarks();
+  if(view==="strip")updateStrip(now,secs,cur,nextMin);
   var left=Math.max(0,Math.round(nextMin*60-secs));
   var H=Math.floor(left/3600),M=Math.floor(left%3600/60),S=left%60;
   var txt=H>0?H+" sa "+M+" dk":M+" dk "+S+" sn";
@@ -286,7 +310,7 @@ function getSt(k,i){return (LOG[k]&&LOG[k][i])||""}
 function setSt(k,i,v){if(!LOG[k])LOG[k]={};if(v)LOG[k][i]=v;else delete LOG[k][i];if(!Object.keys(LOG[k]).length)delete LOG[k];saveLog()}
 function keyBack(n){var p=todayKey.split("-").map(Number);var t=new Date(Date.UTC(p[0],p[1]-1,p[2])-n*864e5);return dkey(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate())}
 var rep=$("repPanel"), repBtn=$("repBtn");
-function closeAll(){panel.classList.remove("open");gear.setAttribute("aria-expanded","false");rep.classList.remove("open");repBtn.setAttribute("aria-expanded","false");closeRing()}
+function closeAll(){panel.classList.remove("open");gear.setAttribute("aria-expanded","false");rep.classList.remove("open");repBtn.setAttribute("aria-expanded","false");closeRing();stripMenu=-1;stripSig="";if(view==="strip")tick()}
 [rep].forEach(function(e){e.addEventListener("click",function(ev){ev.stopPropagation()})});
 repBtn.addEventListener("click",function(e){e.stopPropagation();var o=!rep.classList.contains("open");closeAll();if(o){renderReport();rep.classList.add("open");repBtn.setAttribute("aria-expanded","true")}});
 
@@ -392,7 +416,7 @@ function openKazaRing(i){
 $("kzBtn").addEventListener("click",function(e){
   e.stopPropagation(); closeAll(); kzMode=!kzMode;
   this.classList.toggle("on",kzMode); this.setAttribute("aria-pressed",kzMode?"true":"false");
-  markSig=""; refreshMarks();
+  markSig=""; refreshMarks(); stripSig=""; if(view==="strip")tick();
 });
 
 // rapor
@@ -445,6 +469,107 @@ $("bkLoad").addEventListener("click",function(){
   try{var o=JSON.parse($("bk").value);if(!o||typeof o!=="object"||Array.isArray(o))throw 0;if(o.v===2){LOG=o.log||{};EX=(o.ekstra&&typeof o.ekstra==='object'&&!Array.isArray(o.ekstra))?o.ekstra:{};saveEx()}else{LOG=o}saveLog();markSig="";refreshMarks();renderReport();$("bkMsg").textContent="Yedek yüklendi."}
   catch(e){$("bkMsg").textContent="Yedek metni okunamadı."}
 });
+
+
+// ================= DİKEY ŞERİT GÖRÜNÜMÜ =================
+var view="strip"; try{if(localStorage.getItem("vakit-gorunum")==="ring")view="ring"}catch(e){}
+var stripMenu=-1, stripSig="";
+var SX=94, SWID=172, SY0=64, SY1=596;
+function sY(m){return SY0+m*(SY1-SY0)/1440}
+function hms(sec){var h=Math.floor(sec/3600),mi=Math.floor(sec%3600/60),se=sec%60;return String(h).padStart(2,"0")+":"+String(mi).padStart(2,"0")+":"+String(se).padStart(2,"0")}
+function applyViewUI(){
+  $("dial").style.display=view==="ring"?"":"none";
+  $("strip").style.display=view==="strip"?"":"none";
+  $("vwStrip").classList.toggle("on",view==="strip"); $("vwRing").classList.toggle("on",view==="ring");
+}
+function setView(v){
+  view=v; try{localStorage.setItem("vakit-gorunum",v)}catch(e){}
+  applyViewUI(); markSig=""; stripSig=""; closeAll(); tick();
+}
+$("vwStrip").addEventListener("click",function(){setView("strip")});
+$("vwRing").addEventListener("click",function(){setView("ring")});
+
+function sIcon(parent,kind,x,y,r){
+  var g=el("g",{},parent), D="#0f172a";
+  if(kind==="k"){el("circle",{cx:x,cy:y,r:r,fill:"var(--ok)",stroke:D,"stroke-width":1.6},g);el("path",{d:"M"+(x-r*.5)+" "+(y+r*.05)+"L"+(x-r*.12)+" "+(y+r*.42)+"L"+(x+r*.55)+" "+(y-r*.42),fill:"none",stroke:"#fff","stroke-width":2.4,"stroke-linecap":"round","stroke-linejoin":"round"},g)}
+  else if(kind==="m"){el("circle",{cx:x,cy:y,r:r,fill:"var(--bad)",stroke:D,"stroke-width":1.6},g);var d=r*.42;el("path",{d:"M"+(x-d)+" "+(y-d)+"L"+(x+d)+" "+(y+d)+"M"+(x+d)+" "+(y-d)+"L"+(x-d)+" "+(y+d),stroke:"#fff","stroke-width":2.4,"stroke-linecap":"round"},g)}
+  else if(kind==="q"){el("circle",{cx:x,cy:y,r:r,fill:"#fff",stroke:D,"stroke-width":1.6},g);el("path",{d:"M"+x+" "+(y-r)+"A"+r+" "+r+" 0 0 1 "+x+" "+(y+r)+"Z",fill:"var(--warn)"},g);el("circle",{cx:x,cy:y,r:r,fill:"none",stroke:D,"stroke-width":1.6},g)}
+  else{el("circle",{cx:x,cy:y,r:r,fill:"none",stroke:D,"stroke-width":1.9,"stroke-dasharray":"3.5 3",opacity:".6"},g)}
+}
+function sBtn(parent,kind,x,y,r,sel,off,title,fn){
+  var col=kind==="k"?"var(--ok)":kind==="m"?"var(--bad)":(kind==="q"||kind==="-")?"var(--warn)":kind==="+"?"var(--ok)":"#64748b";
+  var g=el("g",{style:"cursor:"+(off?"default":"pointer"),opacity:off?".35":"1"},parent);
+  var tt=el("title",{},g); tt.textContent=title;
+  el("circle",{cx:x,cy:y,r:r,fill:sel?col:"var(--bg)",stroke:col,"stroke-width":sel?4:2.8},g);
+  var f=r/15, fg=sel?"#fff":col;
+  if(kind==="k")el("path",{d:"M"+(x-6*f)+" "+(y+f)+"L"+(x-1.5*f)+" "+(y+5.5*f)+"L"+(x+7*f)+" "+(y-5*f),fill:"none",stroke:fg,"stroke-width":3,"stroke-linecap":"round","stroke-linejoin":"round"},g);
+  else if(kind==="m")el("path",{d:"M"+(x-5*f)+" "+(y-5*f)+"L"+(x+5*f)+" "+(y+5*f)+"M"+(x+5*f)+" "+(y-5*f)+"L"+(x-5*f)+" "+(y+5*f),fill:"none",stroke:fg,"stroke-width":3,"stroke-linecap":"round"},g);
+  else if(kind==="q")el("path",{d:"M"+x+" "+(y-r+3)+"A"+(r-3)+" "+(r-3)+" 0 0 1 "+x+" "+(y+r-3)+"Z",fill:fg},g);
+  else if(kind==="-")el("path",{d:"M"+(x-6*f)+" "+y+"H"+(x+6*f),fill:"none",stroke:fg,"stroke-width":3.2,"stroke-linecap":"round"},g);
+  else if(kind==="+")el("path",{d:"M"+(x-6*f)+" "+y+"H"+(x+6*f)+"M"+x+" "+(y-6*f)+"V"+(y+6*f),fill:"none",stroke:fg,"stroke-width":3.2,"stroke-linecap":"round"},g);
+  else el("circle",{cx:x,cy:y,r:Math.max(4,r-6),fill:"none",stroke:fg,"stroke-width":2,"stroke-dasharray":"3 3"},g);
+  g.addEventListener("click",function(e){e.stopPropagation();if(!off)fn()});
+}
+function openStripMenu(p){
+  if(view!=="strip")return;
+  var was=stripMenu; closeAll(); stripMenu=(was===p?-1:p); stripSig=""; tick();
+}
+function drawStrip(){
+  var g=$("sBlocks"), mg=$("sMenu"); g.innerHTML=""; mg.innerHTML="";
+  var b=[0,T[0],T[1],T[2],T[3],T[4],T[5],1440], ci=[5,0,1,2,3,4,5], pr=[-1,0,-1,2,3,4,5];
+  var tx=["Yatsı (gece)","Sabah","","Öğle","İkindi","Akşam","Yatsı"];
+  for(var j=0;j<7;j++){
+    (function(j){
+      var ya=sY(b[j]), h=(b[j+1]-b[j])*(SY1-SY0)/1440, mid=ya+h/2, p=pr[j];
+      var gr=el("g",{"class":p>=0?"sblk":""},g);
+      el("rect",{x:SX,y:ya.toFixed(1),width:SWID,height:h.toFixed(1),style:"fill:var("+COLS[ci[j]]+")",stroke:"var(--stroke)","stroke-width":1.6},gr);
+      var ty=(j===2?ya+21:mid+6);
+      if(tx[j]){var t=el("text",{x:SX+12,y:ty.toFixed(1),"class":"bn"},gr);t.textContent=tx[j];if(j===0)t.setAttribute("style","font-size:14px;font-weight:400")}
+      if(j>0){var t2=el("text",{x:(j===2?SX+12:SX+88),y:ty.toFixed(1),"class":"bt"},gr);t2.textContent=hm(b[j])}
+      if(p<0)return;
+      var started=curNowMin>=T[p], mx=SX+SWID-17, my=mid;
+      if(started){
+        if(kzMode){var n=EX[p]||0;el("circle",{cx:mx,cy:my,r:11,fill:"#fff",stroke:"#BA7517","stroke-width":2.6},gr);var bt=el("text",{x:mx,y:my+4.6,"text-anchor":"middle","font-size":n>99?10:13,"font-weight":800,fill:"#412402"},gr);bt.textContent=n}
+        else sIcon(gr,getSt(todayKey,p),mx,my,9);
+      }else if(kzMode){var n2=EX[p]||0;el("circle",{cx:mx,cy:my,r:11,fill:"#fff",stroke:"#BA7517","stroke-width":2.6},gr);var bt2=el("text",{x:mx,y:my+4.6,"text-anchor":"middle","font-size":n2>99?10:13,"font-weight":800,fill:"#412402"},gr);bt2.textContent=n2}
+      gr.addEventListener("click",function(e){e.stopPropagation();openStripMenu(p)});
+      if(stripMenu===p){
+        var r=Math.min(15,h/2-3), st0=getSt(todayKey,p);
+        el("rect",{x:SX+3,y:(ya+3).toFixed(1),width:SWID-6,height:(h-6).toFixed(1),rx:8,fill:"var(--center)",stroke:"var(--accent)","stroke-width":2.6},mg);
+        if(kzMode){
+          var cnt=EX[p]||0;
+          sBtn(mg,"-",SX+34,mid,r,false,cnt===0,"Bir azalt",function(){EX[p]=Math.max(0,(EX[p]||0)-1);if(!EX[p])delete EX[p];saveEx();stripSig="";tick()});
+          var nt=el("text",{x:SX+86,y:mid+7,"text-anchor":"middle","font-size":22,"font-weight":800,fill:"var(--ink)"},mg);nt.textContent=cnt;
+          sBtn(mg,"+",SX+138,mid,r,false,false,"Bir artır",function(){EX[p]=(EX[p]||0)+1;saveEx();stripSig="";tick()});
+        }else{
+          [["k","Kıldım"],["m","Kılmadım"],["q","Kaza kıldım"],["","Temizle"]].forEach(function(d,n){
+            sBtn(mg,d[0],SX+24+n*41,mid,r,started&&st0===d[0]&&d[0]!=="",!started,d[1],function(){setSt(todayKey,p,d[0]);stripMenu=-1;stripSig="";markSig="";tick()});
+          });
+        }
+      }
+    })(j);
+  }
+}
+function updateStrip(now,secs,cur,nextMin){
+  var pl=place(), nowMin=secs/60;
+  var sig=built+"|"+todayKey+"|"+kzMode+"|"+stripMenu+"|"+PR.map(function(i){return (curNowMin>=T[i]?"1":"0")+getSt(todayKey,i)+(EX[i]||0)}).join(",");
+  if(sig!==stripSig){stripSig=sig;drawStrip()}
+  var h1=$("sH1");
+  if(stripMenu>=0){h1.textContent=NAMES[stripMenu]+" · "+(kzMode?"kaza":"işaretle");h1.setAttribute("class","sh1 on")}
+  else{h1.textContent=now.getUTCDate()+" "+MONTHS[now.getUTCMonth()]+" "+now.getUTCFullYear()+" · "+DAYS[now.getUTCDay()];h1.setAttribute("class","sh1")}
+  $("sH2").textContent=pl[0].toLocaleUpperCase("tr");
+  var ny=sY(nowMin), ln=$("sLine");
+  ln.setAttribute("x1",SX-8);ln.setAttribute("x2",SX+SWID+8);ln.setAttribute("y1",ny.toFixed(1));ln.setAttribute("y2",ny.toFixed(1));
+  var dl=$("sDotL");dl.setAttribute("cx",SX-8);dl.setAttribute("cy",ny.toFixed(1));
+  var dr=$("sDotR");dr.setAttribute("cx",SX+SWID+8);dr.setAttribute("cy",ny.toFixed(1));
+  var ty=Math.min(Math.max(ny,SY0+28),SY1-18);
+  $("sNowLab").setAttribute("y",(ty-9).toFixed(1)); $("sClock").setAttribute("y",(ty+10).toFixed(1));
+  $("sRemLab").setAttribute("y",(ty-9).toFixed(1)); $("sRem").setAttribute("y",(ty+10).toFixed(1));
+  $("sClock").textContent=hms(secs);
+  $("sRemLab").textContent=cur===1?"Öğle'ye kalan":NAMES[cur]+" bitiyor";
+  $("sRem").textContent=hms(Math.max(0,Math.round(nextMin*60-secs)));
+}
+applyViewUI();
 
 tick(); setInterval(tick,1000);
 })();
