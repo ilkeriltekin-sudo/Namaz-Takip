@@ -7,12 +7,12 @@
 <meta name="claude:search" content="Namaz vakitlerini 24 saatlik renkli bir halka üzerinde gösteren sade, canlı bir saat. Vakit adları ve saatleri, halkanın çevresinde eğri yazılarla döner; ortada tarih, saat ve bir sonraki vakte kalan süre görünür. Şehir ve ilçe seçilebilir, vakitler çevrimdışı hesaplanır. Vakit dilimine dokunarak kıldım, kılmadım veya kaza kıldım işaretlenir; halkalı bir haftalık rapor ve kaza borcu sayacı vardır. Dairesel namaz vakti saati, ezan vakti kadranı olarak da bilinir.">
 <style>
 :root{
-  --bg:#f8fafc; --ink:#0f172a; --muted:#475569; --stroke:#111827; --center:#ffffff;
-  --accent:#dc2626; --ok:#16a34a; --warn:#d97706; --bad:#dc2626; --none:#cbd5e1; --pill:#e0f2fe; --pill-ink:#075985;
+  --bg:#fbf5e6; --ink:#2b2418; --muted:#5c5242; --stroke:#2b2418; --center:#fffdf7;
+  --hand:#dc2626; --accent:#dc2626; --ok:#16a34a; --warn:#d97706; --bad:#dc2626; --none:#cbd5e1; --pill:#e0f2fe; --pill-ink:#075985;
   --c-imsak:#7dd3fc; --c-gunes:#fde047; --c-ogle:#fdba74; --c-ikindi:#d8b4fe; --c-aksam:#fda4af; --c-yatsi:#a5b4fc;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0b1020; --ink:#f1f5f9; --muted:#94a3b8; --stroke:#0b1020; --center:#121a2e; --accent:#f87171; --ok:#22c55e; --warn:#f59e0b; --bad:#f87171; --none:#475569; --pill:#12304a; --pill-ink:#7dd3fc;
+  :root{--bg:#0f172a; --ink:#f1f5f9; --muted:#94a3b8; --stroke:#0f172a; --center:#1e293b; --hand:#ffffff; --accent:#f87171; --ok:#22c55e; --warn:#f59e0b; --bad:#f87171; --none:#475569; --pill:#12304a; --pill-ink:#7dd3fc;
   --c-imsak:#38bdf8; --c-gunes:#facc15; --c-ogle:#fb923c; --c-ikindi:#c084fc; --c-aksam:#fb7185; --c-yatsi:#818cf8}
 }
 *{box-sizing:border-box}
@@ -32,7 +32,7 @@ svg{width:min(98vw,calc(100vh - 24px),880px);height:auto;display:block}
 .cd{font-size:20px;font-weight:800;fill:var(--pill-ink)}
 .clock{font-size:54px;font-weight:800;fill:var(--accent);text-anchor:middle;font-variant-numeric:tabular-nums}
 .city{font-size:15px;font-weight:700;letter-spacing:.2em;fill:var(--muted);text-anchor:middle}
-.hand{stroke:var(--accent);stroke-width:7;stroke-linecap:round}
+.hand{stroke:var(--hand);stroke-width:7;stroke-linecap:round}
 .dot{fill:var(--accent);stroke:#fff;stroke-width:4}
 .gear{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;width:42px;height:42px;border-radius:50%;border:2px solid var(--stroke);background:var(--center);color:var(--ink);display:grid;place-items:center;cursor:pointer;opacity:.75;transition:opacity .2s,transform .3s}
 .gear:hover,.gear:focus-visible{opacity:1;transform:rotate(45deg)}
