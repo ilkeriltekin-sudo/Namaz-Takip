@@ -54,6 +54,9 @@ svg{width:min(98vw,calc(100vh - 24px),880px);height:auto;display:block}
 .st{right:162px}
 .qb{right:212px}
 .mn{right:262px}
+#kzTitle{position:fixed;top:calc(62px + env(safe-area-inset-top));right:12px;z-index:4;display:none;pointer-events:none;text-align:center;background:var(--center);border:2px solid var(--warn);color:var(--ink);border-radius:999px;padding:5px 16px;font-size:15px;font-weight:800;white-space:nowrap}
+#kzTitle small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+#kzTitle.on{display:block}
 .pgh{display:flex;align-items:center;gap:12px;width:100%;max-width:440px}
 .pgw{width:100%;max-width:440px}
 .tabs{display:flex;gap:6px;margin:10px 0}
@@ -146,10 +149,10 @@ svg{width:min(98vw,calc(100vh - 24px),880px);height:auto;display:block}
   <text class="cd"><textPath id="cdTP" href="#cdArc" startOffset="50%" text-anchor="middle"></textPath></text>
   <g id="ringMenu"></g>
 </svg>
-<svg id="ring" viewBox="0 0 360 560" role="img" aria-label="Namaz vakitleri halkası: renkli dilimler vakitleri, kırmızı ibre şimdiki zamanı gösterir" style="display:none">
-  <defs><path id="rtpT"/><path id="rtp1"/><path id="rtp2"/></defs>
-  <text class="sh1" id="rH1" x="12" y="28" style="font-size:15px"></text>
-  <text class="sh2" id="rH2" x="12" y="48" style="font-size:13px"></text>
+<svg id="ring" viewBox="0 0 360 600" role="img" aria-label="Namaz vakitleri halkası: renkli dilimler vakitleri, kırmızı ibre şimdiki zamanı gösterir" style="display:none">
+  <defs><path id="rtpT"/><path id="rtp1"/><path id="rtp2"/><path id="rhA" d="M 50 78 Q 180 -8 310 78"/><path id="rhB" d="M 40 552 Q 180 622 320 552"/><path id="rhC" d="M 70 546 Q 180 626 290 546"/></defs>
+  <text class="sh2" id="rH2" text-anchor="middle" style="font-size:26px;letter-spacing:.2em;fill:var(--ink)"><textPath id="rH2t" href="#rhA" startOffset="50%"></textPath></text>
+  <text class="sh1" id="rH1" text-anchor="middle" style="font-size:16px;font-weight:700;fill:var(--ink)"><textPath id="rH1t" href="#rhB" startOffset="50%"></textPath></text>
   <g id="rBars"></g><g id="rBlocks"></g>
   <line id="rLine" stroke="var(--hand)" stroke-width="4" stroke-linecap="round"/>
   <circle id="rDot" r="6" fill="var(--accent)" stroke="#fff" stroke-width="2.5"/>
@@ -165,8 +168,8 @@ svg{width:min(98vw,calc(100vh - 24px),880px);height:auto;display:block}
   <g id="rMenu"></g>
 </svg>
 <svg id="strip" viewBox="0 0 360 612" role="img" aria-label="Gün şeridi: renkli bloklar vakitleri, kırmızı ibre şimdiki zamanı gösterir" style="display:none">
-  <text class="sh1" id="sH1" x="12" y="26"></text>
-  <text class="sh2" id="sH2" x="12" y="44"></text>
+  <text class="sh2" id="sH2" x="180" y="30" text-anchor="middle" style="font-size:26px;letter-spacing:.2em;fill:var(--ink)"></text>
+  <text class="sh1" id="sH1" x="180" y="52" text-anchor="middle" style="font-size:15px;font-weight:700"></text>
   <g id="sBlocks"></g><g id="sMenu"></g>
   <line class="sline" id="sLine" x1="0" y1="0" x2="0" y2="0"/>
   <circle id="sDotL" r="5.5" fill="var(--accent)" stroke="#fff" stroke-width="2"/>
@@ -181,6 +184,7 @@ svg{width:min(98vw,calc(100vh - 24px),880px);height:auto;display:block}
 <button class="gear rep" id="repBtn" type="button" aria-label="Kılma raporu" aria-expanded="false" title="Rapor">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
 </button>
+<div id="kzTitle" aria-live="polite">Kaza namazları</div>
 <button class="gear kz" id="kzBtn" type="button" aria-label="Kaza namazları" aria-pressed="false" title="Kaza namazları">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
 </button>
@@ -544,7 +548,7 @@ function openKazaRing(i){
 }
 $("kzBtn").addEventListener("click",function(e){
   e.stopPropagation(); closeAll(); kzMode=!kzMode;
-  this.classList.toggle("on",kzMode); this.setAttribute("aria-pressed",kzMode?"true":"false");
+  this.classList.toggle("on",kzMode); this.setAttribute("aria-pressed",kzMode?"true":"false"); 
   markSig=""; refreshMarks(); stripSig=""; ringSig=""; if(view==="strip"||view==="ring")tick();
 });
 
@@ -685,7 +689,7 @@ function updateStrip(now,secs,cur,nextMin){
   if(sig!==stripSig){stripSig=sig;drawStrip()}
   var h1=$("sH1");
   if(stripMenu>=0){h1.textContent=NAMES[stripMenu]+" · "+(kzMode?"kaza":"işaretle");h1.setAttribute("class","sh1 on")}
-  else{h1.textContent=now.getUTCDate()+" "+MONTHS[now.getUTCMonth()]+" "+now.getUTCFullYear()+" · "+DAYS[now.getUTCDay()];h1.setAttribute("class","sh1")}
+  else{h1.textContent=kzMode?"Kaza namazları":now.getUTCDate()+" "+MONTHS[now.getUTCMonth()]+" "+now.getUTCFullYear()+" · "+DAYS[now.getUTCDay()];h1.setAttribute("class","sh1")}
   $("sH2").textContent=pl[0].toLocaleUpperCase("tr");
   var ny=sY(nowMin), ln=$("sLine");
   ln.setAttribute("x1",SX-8);ln.setAttribute("x2",SX+SWID+8);ln.setAttribute("y1",ny.toFixed(1));ln.setAttribute("y2",ny.toFixed(1));
@@ -788,10 +792,11 @@ function updateRing(now,secs,cur){
   var remSec=Math.max(0,Math.round(en0*60-sAdj)), frac=(en0*60-sAdj)/((en0-st0)*60);
   var sig=built+"|"+todayKey+"|"+kzMode+"|"+ringMenu+"|"+cur+"|"+PR.map(function(i){return (curNowMin>=T[i]?"1":"0")+getSt(todayKey,i)+(EX[i]||0)}).join(",");
   if(sig!==ringSig){ringSig=sig;ringCur=cur;drawRing()}
-  var h1=$("rH1");
-  if(ringMenu>=0){h1.textContent=NAMES[ringMenu]+" · "+(kzMode?"kaza":"işaretle");h1.setAttribute("class","sh1 on")}
-  else{h1.textContent=now.getUTCDate()+" "+MONTHS[now.getUTCMonth()]+" "+now.getUTCFullYear()+" · "+DAYS[now.getUTCDay()];h1.setAttribute("class","sh1")}
-  $("rH2").textContent=place()[0].toLocaleUpperCase("tr");
+  var h1=$("rH1"),h1t=$("rH1t");
+  var kzl=kzMode&&ringMenu<0; h1t.setAttribute("href",kzl?"#rhC":"#rhB"); h1.style.fontSize=kzl?"20px":"16px"; h1.style.letterSpacing=kzl?".14em":"0";
+  if(ringMenu>=0){h1t.textContent=NAMES[ringMenu]+" · "+(kzMode?"kaza":"işaretle");h1.setAttribute("class","sh1 on")}
+  else{h1t.textContent=kzMode?"Kaza namazları":now.getUTCDate()+" "+MONTHS[now.getUTCMonth()]+" "+now.getUTCFullYear()+" · "+DAYS[now.getUTCDay()];h1.setAttribute("class","sh1")}
+  $("rH2t").textContent=place()[0].toLocaleUpperCase("tr");
   var a=secs/86400*360, l=$("rLine");
   l.setAttribute("x1",rX(RRI,a).toFixed(1));l.setAttribute("y1",rY(RRI,a).toFixed(1));l.setAttribute("x2",rX(RRO,a).toFixed(1));l.setAttribute("y2",rY(RRO,a).toFixed(1));
   $("rDot").setAttribute("cx",rX(RRO,a).toFixed(1));$("rDot").setAttribute("cy",rY(RRO,a).toFixed(1));
@@ -1225,6 +1230,7 @@ $("bkFile").addEventListener("change",function(){
   rd.readAsText(f);
 });
 
+try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("portrait").catch(function(){})}catch(e){}
 tick(); setInterval(tick,1000);
 })();
 </script>

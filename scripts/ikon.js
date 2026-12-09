@@ -17,3 +17,14 @@ try{
     if(add){x=x.replace(/<\/manifest>/,add+"</manifest>");fs.writeFileSync(mf,x);console.log("MANIFEST: izinler eklendi")}
   }
 }catch(e){console.log("MANIFEST hata",e.message)}
+
+// Ekranı dikey sabitle (yan dönünce düzen bozulmasın)
+try{
+  const mf="android/app/src/main/AndroidManifest.xml";
+  if(fs.existsSync(mf)){
+    let x=fs.readFileSync(mf,"utf8");
+    x=x.replace(/\sandroid:screenOrientation="[^"]*"/g,"");
+    x=x.replace(/<activity\b/,'<activity android:screenOrientation="portrait"');
+    fs.writeFileSync(mf,x);console.log("MANIFEST: dikey kilit eklendi");
+  }
+}catch(e){console.log("ORIENT hata",e.message)}
