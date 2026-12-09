@@ -54,6 +54,11 @@ svg{width:min(98vw,calc(100vh - 24px),880px);height:auto;display:block}
 .st{right:162px}
 .qb{right:212px}
 .mn{right:262px}
+#topbar{position:fixed;left:0;right:0;top:calc(10px + env(safe-area-inset-top));display:flex;justify-content:center;gap:6px;z-index:7;pointer-events:none}
+#topbar .gear{position:static;width:38px;height:38px;pointer-events:auto;flex:none}
+#topbar .gear svg{width:20px;height:20px}
+#topbar .gear:hover,#topbar .gear:focus-visible{transform:none}
+#kzTitle{display:none!important}
 #kzTitle{position:fixed;top:calc(62px + env(safe-area-inset-top));right:12px;z-index:4;display:none;pointer-events:none;text-align:center;background:var(--center);border:2px solid var(--warn);color:var(--ink);border-radius:999px;padding:5px 16px;font-size:15px;font-weight:800;white-space:nowrap}
 #kzTitle small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
 #kzTitle.on{display:block}
@@ -178,25 +183,24 @@ svg{width:min(98vw,calc(100vh - 24px),880px);height:auto;display:block}
   <text class="slab" id="sRemLab" x="319"></text><text class="srem" id="sRem" x="319"></text>
 </svg>
 
-<button class="gear" id="gear" type="button" aria-label="Ayarlar" aria-expanded="false" title="Yer ayarı">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
-</button>
-<button class="gear rep" id="repBtn" type="button" aria-label="Kılma raporu" aria-expanded="false" title="Rapor">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
-</button>
-<div id="kzTitle" aria-live="polite">Kaza namazları</div>
-<button class="gear kz" id="kzBtn" type="button" aria-label="Kaza namazları" aria-pressed="false" title="Kaza namazları">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
-</button>
-<button class="gear st" id="stBtn" type="button" aria-label="İstatistik grafiği" aria-expanded="false" title="İstatistik">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9h9"/><path d="M12 3a9 9 0 1 0 9 9"/></svg>
-</button>
-<button class="gear qb" id="qBtn" type="button" aria-label="Kıble pusulası" title="Kıble">
+<div id="topbar"><button class="gear" id="zkBtn" type="button" aria-label="Zikirmatik ve Hatim" title="Zikirmatik ve Hatim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><circle cx="12" cy="13" r="2.2"/><path d="M12 5V3M9 3h6"/></svg></button>
+<button class="gear" id="tkBtn" type="button" aria-label="Takvim" title="Takvim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></button>
+<button class="gear" id="qBtn" type="button" aria-label="Kıble pusulası" title="Kıble">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>
 </button>
-<button class="gear mn" id="mnBtn" type="button" aria-label="Menü" title="Menü">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+<button class="gear" id="kzBtn" type="button" aria-label="Kaza namazları" aria-pressed="false" title="Kaza namazları">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
 </button>
+<button class="gear" id="repBtn" type="button" aria-label="Kılma raporu" aria-expanded="false" title="Rapor">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+</button>
+<button class="gear" id="stBtn" type="button" aria-label="İstatistik grafiği" aria-expanded="false" title="İstatistik">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9h9"/><path d="M12 3a9 9 0 1 0 9 9"/></svg>
+</button>
+<button class="gear" id="gear" type="button" aria-label="Ayarlar" aria-expanded="false" title="Yer ayarı">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+</button></div>
+<div id="kzTitle"></div>
 <div class="qpage" id="mnPage" role="dialog" aria-label="Menü">
   <div class="pgh"><button class="btn sm" id="mnBack" type="button" style="font-size:15px;padding:8px 14px">‹ Geri</button><h2 style="margin:0;font-size:20px">Menü</h2></div>
   <div class="pgw">
@@ -261,8 +265,7 @@ svg{width:min(98vw,calc(100vh - 24px),880px);height:auto;display:block}
   <h2>Ayarlar</h2>
   <label for="ilSel">İL</label><select id="ilSel"></select>
   <label for="ilceSel">İLÇE</label><select id="ilceSel"></select>
-  <label>GÖRÜNÜM</label>
-  <div class="btns"><button class="btn" id="vwStrip" type="button">Dikey şerit</button><button class="btn" id="vwRing" type="button">Yuvarlak saat</button></div>
+<span id="vwStrip" hidden></span><span id="vwRing" hidden></span>
   <label>BİLDİRİMLER</label>
   <div class="btns" style="grid-template-columns:1fr"><button class="btn" id="ntMaster" type="button">Bildirimler kapalı</button></div>
   <div id="ntRows"></div>
@@ -605,7 +608,7 @@ $("bkLoad").addEventListener("click",function(){
 
 
 // ================= DİKEY ŞERİT GÖRÜNÜMÜ =================
-var view="strip"; try{if(localStorage.getItem("vakit-gorunum")==="ring")view="ring"}catch(e){}
+var view="ring";
 var stripMenu=-1, stripSig="";
 var SX=94, SWID=172, SY0=64, SY1=596;
 function sY(m){return SY0+m*(SY1-SY0)/1440}
@@ -793,7 +796,7 @@ function updateRing(now,secs,cur){
   var sig=built+"|"+todayKey+"|"+kzMode+"|"+ringMenu+"|"+cur+"|"+PR.map(function(i){return (curNowMin>=T[i]?"1":"0")+getSt(todayKey,i)+(EX[i]||0)}).join(",");
   if(sig!==ringSig){ringSig=sig;ringCur=cur;drawRing()}
   var h1=$("rH1"),h1t=$("rH1t");
-  var kzl=kzMode&&ringMenu<0; h1t.setAttribute("href",kzl?"#rhC":"#rhB"); h1.style.fontSize=kzl?"20px":"16px"; h1.style.letterSpacing=kzl?".14em":"0";
+  h1t.setAttribute("href","#rhB"); h1.style.fontSize="16px"; h1.style.letterSpacing="0";
   if(ringMenu>=0){h1t.textContent=NAMES[ringMenu]+" · "+(kzMode?"kaza":"işaretle");h1.setAttribute("class","sh1 on")}
   else{h1t.textContent=kzMode?"Kaza namazları":now.getUTCDate()+" "+MONTHS[now.getUTCMonth()]+" "+now.getUTCFullYear()+" · "+DAYS[now.getUTCDay()];h1.setAttribute("class","sh1")}
   $("rH2t").textContent=place()[0].toLocaleUpperCase("tr");
@@ -991,13 +994,14 @@ function closePages(){pgIds.forEach(function(i){$(i).classList.remove("open")})}
 function openPage(id){closeAll();$(id).classList.add("open");$(id).scrollTop=0}
 pgIds.forEach(function(i){$(i).addEventListener("click",function(e){e.stopPropagation()})});
 function openMenu(){openPage("mnPage")}
-$("mnBtn").addEventListener("click",function(e){e.stopPropagation();openMenu()});
+$("zkBtn").addEventListener("click",function(e){e.stopPropagation();zkOpen()});
+$("tkBtn").addEventListener("click",function(e){e.stopPropagation();tkOpen()});
 $("mnBack").addEventListener("click",function(e){e.stopPropagation();closePages()});
 $("mnZk").addEventListener("click",function(e){e.stopPropagation();zkOpen()});
 $("mnTk").addEventListener("click",function(e){e.stopPropagation();tkOpen()});
 $("mnQb").addEventListener("click",function(e){e.stopPropagation();openQibla()});
-$("zkBack").addEventListener("click",function(e){e.stopPropagation();openMenu()});
-$("tkBack").addEventListener("click",function(e){e.stopPropagation();openMenu()});
+$("zkBack").addEventListener("click",function(e){e.stopPropagation();closePages()});
+$("tkBack").addEventListener("click",function(e){e.stopPropagation();closePages()});
 
 // ---- Zikirmatik ----
 var zkTab="zikir", zkDraft={n:"",g:""}, zkEdit=false, zkArm="", zkTmr=null, zkSel=-1;
