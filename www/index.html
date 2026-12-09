@@ -1028,6 +1028,7 @@ function zkZikirHtml(){
   h+='<div style="text-align:center;font-size:16px;font-weight:800">'+esc(o.n)+'</div><div style="text-align:center;font-size:13px;color:'+(o.g&&o.c>=o.g?"var(--ok)":"var(--muted)")+';font-weight:'+(o.g?700:400)+'">'+(o.g?o.c+" / "+o.g+(over?" · "+(o.c-o.g)+" fazla":(o.c===o.g?" · tamamlandı":"")):"Hedefsiz sayaç")+'</div>';
   h+='<div class="zring">'+zkRing(o.c,o.g)+'<button class="zbtn'+(o.g&&o.c>=o.g?" done":"")+'" aria-label="Say" data-a="tap">'+o.c+'</button></div>';
   h+='<div style="display:flex;gap:8px;justify-content:center"><button class="big warn" data-a="minus">−1</button><button class="big bad" data-a="reset">'+(zkArm==="reset"?"Emin misin?":"Sıfırla")+'</button><button class="big" data-a="edit">Düzenle</button></div>';
+  h+='<div style="display:flex;justify-content:center;margin-top:12px"><button class="chip'+(d.vib!==false?" on":"")+'" data-a="vib" aria-pressed="'+(d.vib!==false)+'" style="padding:8px 16px;font-size:14px">Titreşim: '+(d.vib!==false?"Açık":"Kapalı")+'</button></div>';
   return h;
 }
 function fmtD(k){if(!k)return "";var p=k.split("-").map(Number);return p[2]+" "+MONTHS[p[1]-1].slice(0,3)}
@@ -1053,7 +1054,7 @@ function zkHatimHtml(){
   h+='<div class="mut" style="margin-top:10px;line-height:1.45">30 cüz bitince “Hatmi tamamla” çıkar: hatim sayısı artar, cüzler sıfırlanır, geçmiş saklanır.</div>';
   return h;
 }
-function zkVib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+function zkVib(p){if(ZK.data.vib===false)return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 function zkArmSet(a){zkArm=a;clearTimeout(zkTmr);if(a)zkTmr=setTimeout(function(){zkArm="";zkRender()},3000)}
 function zkAct(a,v){
   var d=ZK.data,o=zkCur();
@@ -1062,6 +1063,7 @@ function zkAct(a,v){
   else if(a==="add"){var n=($("zkN").value||"").trim(),g=parseInt($("zkG").value,10)||0;if(!n){$("zkN").focus();return}d.list.push({n:n,c:0,g:g});d.sel=d.list.length-1;zkDraft={n:"",g:""};zkSave()}
   else if(a==="sel"){d.sel=+v;zkArmSet("")}
   else if(a==="tap"){var was=o.g&&o.c<o.g;o.c++;if(was&&o.c>=o.g)zkVib([40,60,40]);else zkVib(8);zkSave()}
+  else if(a==="vib"){d.vib=d.vib===false;zkSave();if(d.vib)zkVib(30)}
   else if(a==="minus"){o.c=Math.max(0,o.c-1);zkSave()}
   else if(a==="reset"){if(zkArm!=="reset"){zkArmSet("reset")}else{zkArmSet("");o.c=0;zkSave()}}
   else if(a==="edit"){zkEdit=true;zkArmSet("")}
