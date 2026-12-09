@@ -6,3 +6,14 @@ function cp(src,dst){fs.mkdirSync(dst,{recursive:true});for(const e of fs.readdi
 cp("res-overrides",R);
 console.log("IKON: kopyalandı");
 for(const d of fs.readdirSync(R))if(d.startsWith("mipmap"))console.log(d,fs.readdirSync(path.join(R,d)).join(" "));
+
+// AndroidManifest: bildirim izinleri (cap add android projeyi yeniden üretir, bu yüzden burada eklenir)
+try{
+  const mf="android/app/src/main/AndroidManifest.xml";
+  if(fs.existsSync(mf)){
+    let x=fs.readFileSync(mf,"utf8");
+    const need=["android.permission.POST_NOTIFICATIONS","android.permission.SCHEDULE_EXACT_ALARM","android.permission.RECEIVE_BOOT_COMPLETED","android.permission.VIBRATE"];
+    let add="";for(const p of need)if(!x.includes(p))add+='    <uses-permission android:name="'+p+'" />\n';
+    if(add){x=x.replace(/<\/manifest>/,add+"</manifest>");fs.writeFileSync(mf,x);console.log("MANIFEST: izinler eklendi")}
+  }
+}catch(e){console.log("MANIFEST hata",e.message)}
